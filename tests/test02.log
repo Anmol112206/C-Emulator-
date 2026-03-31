@@ -1,0 +1,10 @@
+Line 4: Duplicate label label
+Line 10: Invalid label 0def
+Line 5: Undefined label nonesuch
+Line 6: Undefined label 08ge
+Line 7: Missing operand
+Line 8: Unexpected operand
+Line 9: Undefined label 5, 6
+Line 11: Unknown instruction fibble
+Line 12: Unknown instruction 0def
+Line 0: Halt is missing

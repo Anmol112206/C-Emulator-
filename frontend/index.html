@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>CS2206 CPU Emulator IDE</title>
+  <meta name="description" content="CS2206 custom assembler and emulator IDE mirroring CPUlator layout."/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- Hidden File Input for Uploads -->
+<input type="file" id="file-upload" style="display:none" accept=".asm"/>
+
+<!-- ════════════  TOP TOOLBAR  ════════════ -->
+<header id="top-toolbar">
+  <div class="left-tools">
+    <div class="toolbar-status badge idle" id="badge">Stopped</div>
+    <div class="toolbar-btn-group">
+      <button class="tbtn" id="btn-run" title="Run with emu.exe" disabled>Continue</button>
+      <button class="tbtn" id="btn-rst" title="Reset IDE">Restart</button>
+      <button class="tbtn" id="btn-new" title="Clear Editor">Reload</button>
+    </div>
+  </div>
+
+  <div class="brand-title">CPULator</div>
+
+  <div class="right-tools">
+    <div class="toolbar-btn-group">
+      <button class="tbtn" id="btn-open-local" title="Open ASM File">Open</button>
+      <button class="tbtn" id="btn-save-local" title="Save ASM File">Save</button>
+    </div>
+  </div>
+</header>
+
+<!-- ════════════  MAIN LAYOUT  ════════════ -->
+<main id="main-layout">
+
+  <!-- ══ LEFT COLUMN ══ -->
+  <aside id="col-left">
+    <!-- Registers Panel -->
+    <div class="panel flex-panel">
+      <div class="panel-header">
+        <span class="icon">🐞</span> Registers
+      </div>
+      <div class="panel-content np">
+        <div class="reg-toolbar">
+          <button id="btn-refresh-reg">Refresh</button>
+        </div>
+        <div class="reg-container" id="reg-card">
+          <table id="reg-tbl">
+            <tbody id="reg-tbody">
+              <tr id="rr-A"><td class="rn">a</td><td class="rd">00000000</td></tr>
+              <tr id="rr-B"><td class="rn">b</td><td class="rd">00000000</td></tr>
+              <tr id="rr-PC"><td class="rn">pc</td><td class="rd">00000000</td></tr>
+              <tr id="rr-SP"><td class="rn">sp</td><td class="rd">00000000</td></tr>
+            </tbody>
+          </table>
+          <div id="reg-note">Run the program to see final register state.</div>
+        </div>
+      </div>
+      <div class="left-tabs">
+        <button class="ltab active"><span class="icon">🐞</span> Registers</button>
+      </div>
+  </aside>
+  <div class="resizer-h" id="resizer-left"></div>
+
+  <!-- ══ MIDDLE COLUMN ══ -->
+  <section id="col-middle">
+    <div class="panel flex-panel">
+      <div class="panel-header">
+        <span class="icon">📝</span> Editor
+      </div>
+      <div class="editor-action-bar">
+        <button id="btn-asm" class="tbtn primary">Compile and Load</button>
+        <div class="editor-info">
+          <span id="fname-lbl">1.asm</span>
+        </div>
+      </div>
+      <div id="pn-edit" class="pane active">
+        <div id="ed-wrap">
+          <div id="ln-nums" aria-hidden="true"></div>
+          <textarea id="editor"
+            spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
+            placeholder="; Write your assembly code here..."></textarea>
+        </div>
+      </div>
+      <div id="pn-lst" class="pane">
+        <div class="scroll-wrap">
+          <pre id="lst-out">; Assemble your program to see the listing/disassembly here.</pre>
+        </div>
+      </div>
+      <div class="bottom-tabs">
+        <button class="btab active" data-target="pn-edit"><span class="icon">📝</span> Editor</button>
+        <button class="btab" data-target="pn-lst"><span class="icon">&lt;/&gt;</span> Disassembly</button>
+        <div class="status-bar-right">
+          <span id="cur-pos">Ln 1 Col 1</span> | <span id="ln-count">0 lines</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="resizer-v" id="resizer-term"></div>
+
+    <!-- Messages Panel -->
+    <div id="pn-term" class="panel msgs-panel">
+      <div class="panel-header dark-hdr">
+        <span class="icon">💻</span> Terminal Messages
+        <button id="btn-clr-terminal">Clear</button>
+      </div>
+      <div class="panel-content msgs-content terminal-bg">
+        <div id="pn-msgs" class="log-pane active"><pre id="msgs-log">CS2206 terminal initialized...</pre></div>
+      </div>
+    </div>
+  </section>
+  <div class="resizer-h" id="resizer-right"></div>
+
+  <!-- ══ RIGHT COLUMN ══ -->
+  <aside id="col-right">
+    <div class="panel flex-panel device-panel">
+      <div class="panel-header blue-hdr">
+        <span class="icon">🗃</span> Memory Content
+      </div>
+      <div class="panel-content p0 flex-mem">
+        <div id="mem-nav">
+          <button id="pg-prev">◀</button>
+          <span id="pg-lbl">0x000 – 0x03F</span>
+          <button id="pg-next">▶</button>
+        </div>
+        <div id="mem-wrap">
+          <table id="mem-tbl">
+            <thead>
+              <tr><th>Addr</th><th>Hex</th><th>ASCII</th></tr>
+            </thead>
+            <tbody id="mem-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
